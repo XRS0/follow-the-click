@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">What survives a reload?</title>
+  <desc id="desc">Two source traces. The theme writes and reads editor.theme in local storage. A failed PUT can still display Saved in the draft editor. Reload reads an unrelated local key.</desc>
+  <defs>
+    <linearGradient id="ocean" x2="1" y2="1">
+      <stop stop-color="#102c46"/>
+      <stop offset="1" stop-color="#061427"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#699ebc" opacity=".17"/>
+    </pattern>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; fill:#f3f9ff; font-size:22px }
+      .label { font-size:16px; font-weight:600; letter-spacing:2.2px; fill:#b4cfe4 }
+      .code { font:600 22px 'SFMono-Regular', Consolas, monospace }
+      .heading { font-size:30px; font-weight:600 }
+      .muted { font-size:19px; fill:#b4cfe4 }
+      .bold { font-size:24px; font-weight:600 }
+      .mint { fill:#74f1dc }
+      .gold { fill:#ffcf80 }
+      .wire { fill:none; stroke:#7ddbcf; stroke-width:2; stroke-linejoin:round; stroke-linecap:round }
+      .warm { stroke:#ffcf80 }
+      .center { text-anchor:middle }
+    </style>
+  </defs>
+  <rect width="1200" height="420" rx="18" fill="url(#ocean)"/>
+  <rect width="1200" height="420" rx="18" fill="url(#grid)"/>
+  <text x="46" y="52" class="heading">What survives a reload?</text>
+  <text x="1154" y="50" text-anchor="end" class="label">SOURCE TRACE  /  SAVE</text>
+  <path d="M46 78H1154" stroke="#37516b"/>
+  <text x="46" y="123" class="label">ACTION</text>
+  <text x="277" y="123" class="label">WRITE PATH</text>
+  <text x="586" y="123" class="label">UI MESSAGE</text>
+  <text x="905" y="123" class="label">RELOAD PATH</text>
+  <g>
+    <rect x="46" y="153" width="158" height="62" rx="12" fill="#153f52" stroke="#387f8a"/>
+    <text class="bold mint center" x="125" y="193">Save</text>
+    <text class="muted center" x="125" y="245">Theme</text>
+    <path class="wire" d="M219 184H258m-9 -9 9 9-9 9M520 184H565m-9 -9 9 9-9 9M840 184H884m-9 -9 9 9-9 9"/>
+    <text x="277" y="177">Local storage</text>
+    <text x="277" y="210" class="code mint">editor.theme</text>
+    <text x="586" y="177" class="bold">Saved on this device</text>
+    <text x="586" y="210" class="muted">After the write succeeds</text>
+    <text x="905" y="177" class="code mint">editor.theme</text>
+    <text x="905" y="210" class="muted">Reads the same key</text>
+  </g>
+  <path d="M46 265H1154" stroke="#37516b" stroke-dasharray="4 7"/>
+  <g>
+    <rect x="46" y="294" width="158" height="62" rx="12" fill="#3a3741" stroke="#997c58"/>
+    <text class="bold gold center" x="125" y="334">Save</text>
+    <text class="muted center" x="125" y="386">Draft</text>
+    <path class="wire warm" d="M219 325H258m-9 -9 9 9-9 9M520 325H565m-9 -9 9 9-9 9"/>
+    <path class="wire warm" d="M840 325H884" stroke-dasharray="4 7"/>
+    <text x="277" y="318" class="code">PUT /api/draft</text>
+    <text x="277" y="351" class="muted gold">Request rejected</text>
+    <text x="586" y="318" class="bold gold">Saved</text>
+    <text x="586" y="351" class="muted">Set in finally, even on error</text>
+    <text x="905" y="318" class="code">draft.v1</text>
+    <text x="905" y="351" class="muted">No matching local write</text>
+  </g>
+</svg>
