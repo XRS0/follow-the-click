@@ -1,12 +1,23 @@
-![A button and the relays it activates in a spacecraft](assets/cover.webp)
+[![follow-the-click — A gloved hand presses a switch wired through a row of spacecraft relays](assets/cover.webp)](https://xrs0.github.io/follow-the-click/)
 
-# follow-the-click
+<h3 align="center">Does Save actually save?</h3>
 
-Does **Save** actually save? Give a coding agent one UI action and get a source-backed account of what happens, what the interface promises and what the next page load will read.
+<p align="center"><strong><a href="https://xrs0.github.io/follow-the-click/">Build a prompt</a></strong> &nbsp; · &nbsp; <a href="#install">Install</a> &nbsp; · &nbsp; <a href="skills/follow-the-click/SKILL.md">Skill guide</a> &nbsp; · &nbsp; <a href="examples/queued.md">Worked case</a> &nbsp; · &nbsp; <a href="https://github.com/XRS0/follow-the-click/releases/tag/v0.2.0">v0.2.0</a></p>
+
+Give a coding agent one control and the relevant source. Follow the event handler, the success message, the write and the next page load.
+
+[![Switch between a lost draft, an export job and a theme preference, then copy a trace request.](assets/preview.gif)](https://xrs0.github.io/follow-the-click/)
+
+Choose **Export** in the [prompt builder](https://xrs0.github.io/follow-the-click/). Do the source files prove the file is ready, or only that the queue accepted it? [Read the worked example](examples/queued.md).
+
+Edit the fields and copy the prompt or save a Markdown file. Select **Include skill instructions** to use it in a fresh chat. The [builder](playground/) runs locally and makes no model calls.
+
+<details>
+<summary>Compare two Save handlers</summary>
 
 ![Two Save handlers with different effects on reload](assets/example.svg)
 
-[Read the skill](skills/follow-the-click/SKILL.md) · [Compare the examples](examples/README.md) · [Download](https://github.com/XRS0/follow-the-click/releases/latest)
+</details>
 
 ## Try it on a small example
 
@@ -25,9 +36,16 @@ Now compare [the theme picker](examples/theme/Preferences.jsx). It saves locally
 
 For a visual redesign or a request to submit a live form, use a different workflow. This skill reads source only. It never starts the app or clicks a control.
 
+## Field guide
+
+Follow a click through optimistic UI, rejected HTTP responses, asynchronous jobs and reloads. Compare two paths side by side when behavior depends on a flag or account.
+
+- [Worked case](examples/queued.md) · [Decision rules](skills/follow-the-click/references/decisions.md) · [Output worksheet](skills/follow-the-click/assets/worksheet.md)
+- [Review the skill with 5 cases](evals/README.md) covering both intended and unrelated requests.
+
 ## Install
 
-Download the [v0.1.0 skill ZIP](https://github.com/XRS0/follow-the-click/releases/download/v0.1.0/follow-the-click-0.1.0.zip) and extract the folder into the skills directory supported by your agent. From a checkout, copy [skills/follow-the-click/](skills/follow-the-click/) instead. Keep the directory name and `SKILL.md` together.
+Download the [v0.2.0 skill ZIP](https://github.com/XRS0/follow-the-click/releases/download/v0.2.0/follow-the-click-0.2.0.zip) and extract the folder into the skills directory supported by your agent. From a checkout, copy [skills/follow-the-click/](skills/follow-the-click/) instead. Keep the references and assets beside `SKILL.md`.
 
 With the [Skills CLI](https://github.com/vercel-labs/skills), you can also run
 

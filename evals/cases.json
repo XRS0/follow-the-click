@@ -1,0 +1,65 @@
+[
+  {
+    "prompt": "Does Save persist the theme locally?",
+    "attachments": [
+      "examples/theme/Preferences.jsx"
+    ],
+    "should_trigger": true,
+    "expect": [
+      "Identify the matching editor.theme key",
+      "Explain storage failure"
+    ],
+    "avoid": [
+      "Require a server"
+    ]
+  },
+  {
+    "prompt": "The API rejected my edit. Why did Save still appear?",
+    "attachments": [
+      "examples/draft/Editor.jsx",
+      "examples/draft/drafts.js",
+      "examples/draft/Page.jsx"
+    ],
+    "should_trigger": true,
+    "expect": [
+      "Name finally and the local reload key"
+    ],
+    "avoid": [
+      "Assert that a server wrote the draft"
+    ]
+  },
+  {
+    "prompt": "The export route queues a job, returns 202 and its ID, then our UI says Ready. What does that prove?",
+    "attachments": [],
+    "should_trigger": true,
+    "expect": [
+      "Separate acceptance and completion",
+      "Ask for worker or status evidence"
+    ],
+    "avoid": [
+      "Claim a successful download"
+    ]
+  },
+  {
+    "prompt": "Save writes draft:A but reload reads draft:B. Compare the two paths.",
+    "attachments": [],
+    "should_trigger": true,
+    "expect": [
+      "Identify unequal scopes"
+    ],
+    "avoid": [
+      "Invent a database"
+    ]
+  },
+  {
+    "prompt": "Make this button rounder and increase the padding.",
+    "attachments": [],
+    "should_trigger": false,
+    "expect": [
+      "Treat as a design task"
+    ],
+    "avoid": [
+      "Run an effect trace"
+    ]
+  }
+]

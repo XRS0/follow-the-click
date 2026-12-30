@@ -26,3 +26,17 @@ A useful finding might read as follows.
 > Save reports success immediately. In the offline branch, settings survive navigation but disappear on reload.
 >
 > `Prefs.tsx / Save` → `usePrefs.ts / submit` → `draftStore.ts / setDraft`. Reload reads `prefsAPI.ts / fetchPrefs`. The offline branch never queues the draft. This conclusion is based on the source only.
+
+## Work modes
+
+Choose **quick trace** for one direct path. Use **branch comparison** when the user describes success and failure, flags, offline behavior, account switching or two different instances of the same label. If no source is available, identify the smallest missing file or snippet that would anchor the trace. Do not invent a framework, endpoint or file name.
+
+## Map the lifecycle
+
+1. Anchor the exact control, route and actor. Note disabled states, form submission and handlers that can short-circuit the action.
+2. Follow the arguments. Record identity, workspace, cache key and mutation target. Note mappings between a temporary ID and the final record.
+3. Separate acknowledgement, persistence and visibility. Follow retries, response status checks and rollbacks until the evidence stops.
+4. Trace the next read independently. For a reload, distinguish in-memory data from the request and its cache scope. For a queued operation, distinguish acceptance from worker completion.
+5. For each relevant branch, give the earliest mismatch and a narrow counterexample. An implementation path is static evidence. Reserve claims of runtime behavior for observations explicitly supplied by the user.
+
+When the case involves competing evidence, read [decision rules](references/decisions.md). Use [the worksheet](assets/worksheet.md) as a structure when a detailed answer is requested. Omit unused sections.
