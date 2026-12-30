@@ -2,7 +2,7 @@
 
 <h3 align="center">Does Save actually save?</h3>
 
-<p align="center"><strong><a href="https://xrs0.github.io/follow-the-click/">Build a prompt</a></strong> &nbsp; · &nbsp; <a href="#install">Install</a> &nbsp; · &nbsp; <a href="skills/follow-the-click/SKILL.md">Skill guide</a> &nbsp; · &nbsp; <a href="examples/queued.md">Worked case</a> &nbsp; · &nbsp; <a href="https://github.com/XRS0/follow-the-click/releases/tag/v0.2.0">v0.2.0</a></p>
+<p align="center"><strong><a href="https://xrs0.github.io/follow-the-click/">Build a prompt</a></strong> &nbsp; · &nbsp; <a href="https://github.com/XRS0/follow-the-click/releases/download/v0.2.0/follow-the-click.html">Offline HTML</a> &nbsp; · &nbsp; <a href="#install">Install</a> &nbsp; · &nbsp; <a href="skills/follow-the-click/SKILL.md">Skill guide</a> &nbsp; · &nbsp; <a href="examples/queued.md">Worked case</a> &nbsp; · &nbsp; <a href="https://github.com/XRS0/follow-the-click/releases/tag/v0.2.0">v0.2.0</a></p>
 
 Give a coding agent one control and the relevant source. Follow the event handler, the success message, the write and the next page load.
 
